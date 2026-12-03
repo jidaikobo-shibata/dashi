@@ -1682,6 +1682,8 @@ REGEX;
         $item['post_name']    = 'crawlsearch-'.microtime();
         $item['post_content'] = wp_strip_all_tags($html);
         $item['post_type']    = 'crawlsearch';
+        // URL変更後も、巡回時の元記事に設定された保護を検索時に継承する。
+        $item['post_parent']  = \Dashi\Core\ProtectedPages::crawlSourceId($url);
         $item['post_status']  = 'publish';
 
         $verifiedAt = (string) time();
@@ -1715,10 +1717,10 @@ REGEX;
         $modifiedGmt = current_time('mysql', true);
         if ($item) {
             $written = $wpdb->query($wpdb->prepare(
-                "UPDATE {$wpdb->posts} SET post_title = %s, post_content = %s, post_status = %s,
+                "UPDATE {$wpdb->posts} SET post_title = %s, post_content = %s, post_parent = %d, post_status = %s,
                  post_modified = %s, post_modified_gmt = %s
                  WHERE ID = %d AND post_type = 'crawlsearch' AND IS_USED_LOCK(%s) = CONNECTION_ID()",
-                $item['post_title'], $item['post_content'], $status, $modified, $modifiedGmt, $id, self::$crawlLock
+                $item['post_title'], $item['post_content'], $item['post_parent'], $status, $modified, $modifiedGmt, $id, self::$crawlLock
             ));
         } else {
             $written = $wpdb->query($wpdb->prepare(
@@ -1731,7 +1733,8 @@ REGEX;
         clean_post_cache($id);
         $post = get_post($id);
         return self::ownsCrawlLock() && $post && $post->post_type === 'crawlsearch' && $post->post_status === $status
-            && (!$item || ($post->post_title === $item['post_title'] && $post->post_content === $item['post_content']));
+            && (!$item || ($post->post_title === $item['post_title'] && $post->post_content === $item['post_content']
+                && (int) $post->post_parent === $item['post_parent']));
     }
 
     /** この署名が一致する索引だけが検索に出る。ロック確認を署名のSQLと一体にする。 */

@@ -3,7 +3,7 @@ Contributors: jidaikobo
 Donate link: http://www.jidaikobo.com/donate.html
 Tags: custom field, custom post type
 Tested up to: 7.1
-Stable tag: 3.5.2
+Stable tag: 3.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Requires PHP: 7.1
@@ -39,6 +39,9 @@ See the [developer documentation](https://github.com/jidaikobo-shibata/dashi/blo
 
 
 == Changelog ==
+
+= 3.6.0 =
+* Add separate settings to exclude password-protected posts, pages, and custom posts and all their descendants from site search and to add noindex, nofollow to that content. Both settings are enabled by default, including on existing sites.
 
 = 3.5.2 =
 * Show attachment storage usage only in Dashi settings, including zero-byte values.

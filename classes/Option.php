@@ -50,6 +50,8 @@ class Option
 	private static $opts = array(
 		self::CSV_DASHBOARD => 'show csv export at dashboard.',
 		'dashi_activate_pagepart' => 'Activate page part',
+		ProtectedPages::SEARCH => 'Exclude password-protected posts, pages, and custom posts and their descendants from site search',
+		ProtectedPages::ROBOTS => 'Add noindex and nofollow to password-protected posts, pages, and custom posts and their descendants',
 		'dashi_enrich_search_result_page' => 'Enrich search result page',
 		'dashi_ignore_checked_ontop' => 'Keep taxonomies\' order at edit page',
 		'dashi_remove_host_at_upload_file' => 'Attempt to use root relative path when upload files',
@@ -137,7 +139,7 @@ class Option
 			}
 
 			foreach ($settings as $key) {
-				if ($key === Security::RESTRICT_REST_USERS) {
+				if ($key === Security::RESTRICT_REST_USERS || in_array($key, ProtectedPages::OPTIONS, true)) {
 					if (isset($posts[$key]) && in_array($posts[$key], ['0', '1'], true)) {
 						update_option($key, (int) $posts[$key]);
 					}
@@ -218,8 +220,8 @@ class Option
 				'dashi_specify_search_index'
 			))) continue;
 			if (substr($k, 0, 17) == 'dashi_auto_update') continue;
-			$opt = $k === Security::RESTRICT_REST_USERS ? Security::restUsersRestricted() : get_option($k);
-			if ($k === Security::RESTRICT_REST_USERS) {
+			$opt = $k === Security::RESTRICT_REST_USERS ? Security::restUsersRestricted() : get_option($k, in_array($k, ProtectedPages::OPTIONS, true));
+			if ($k === Security::RESTRICT_REST_USERS || in_array($k, ProtectedPages::OPTIONS, true)) {
 				// チェックを外した場合も、未設定と区別できる値を送る。
 				$html .= '<input type="hidden" name="' . esc_attr($k) . '" value="0" />';
 			}

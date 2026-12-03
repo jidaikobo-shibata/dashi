@@ -63,6 +63,7 @@ return array(
     'Dashi\\Core\\Posttype\\Validation' => $baseDir . '/classes/Posttype/Validation.php',
     'Dashi\\Core\\Posttype\\Virtual' => $baseDir . '/classes/Posttype/Virtual.php',
     'Dashi\\Core\\Posttype\\Workflow' => $baseDir . '/classes/Posttype/Workflow.php',
+    'Dashi\\Core\\ProtectedPages' => $baseDir . '/classes/ProtectedPages.php',
     'Dashi\\Core\\Security' => $baseDir . '/classes/Security.php',
     'Dashi\\Core\\Session' => $baseDir . '/classes/Session.php',
     'Dashi\\Core\\Shortcode' => $baseDir . '/classes/Shortcode.php',

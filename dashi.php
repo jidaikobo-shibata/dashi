@@ -6,7 +6,7 @@ Description: Useful classes for creating a custom post type. When you install it
 Author: Jidaikobo Inc.
 Text Domain: dashi
 Domain Path: /languages/
-Version: 3.5.2
+Version: 3.6.0
 Requires PHP: 7.1
 Author URI: http://www.jidaikobo.com/
 thx: https://github.com/trentrichardson/jQuery-Timepicker-Addon/tree/master/src
@@ -64,6 +64,8 @@ $dashi_upload_dir = wp_upload_dir();
 define('DASHI_TMP_UPLOAD_DIR', trailingslashit($dashi_upload_dir['basedir']) . 'dashi_uploads/');
 
 // forge to init
+add_filter('posts_where', [\Dashi\Core\ProtectedPages::class, 'searchWhere'], 10, 2);
+add_filter('wp_robots', [\Dashi\Core\ProtectedPages::class, 'robots'], PHP_INT_MAX);
 \Dashi\Core\Alias::forge();
 \Dashi\Core\Security::forge();
 \Dashi\Core\Posttype\Posttype::forge();
@@ -99,6 +101,7 @@ register_activation_hook(
             // update option - default on
             foreach (array_keys(\Dashi\Core\Option::getOptions()) as $v)
             {
+                if (in_array($v, \Dashi\Core\ProtectedPages::OPTIONS, true)) continue;
                 if ($v == 'dashi_google_map_api_key') continue;
                 if ($v === \Dashi\Core\Option::ALTERNATE_CRON) continue;
                 // 未設定時は初期値を使い、再有効化しても保存済みのオフを保持する。

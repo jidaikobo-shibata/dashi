@@ -78,6 +78,7 @@ class ComposerStaticInit09cca36ce09a8fb0dbb6c6e9ad6e43ac
         'Dashi\\Core\\Posttype\\Validation' => __DIR__ . '/../..' . '/classes/Posttype/Validation.php',
         'Dashi\\Core\\Posttype\\Virtual' => __DIR__ . '/../..' . '/classes/Posttype/Virtual.php',
         'Dashi\\Core\\Posttype\\Workflow' => __DIR__ . '/../..' . '/classes/Posttype/Workflow.php',
+        'Dashi\\Core\\ProtectedPages' => __DIR__ . '/../..' . '/classes/ProtectedPages.php',
         'Dashi\\Core\\Security' => __DIR__ . '/../..' . '/classes/Security.php',
         'Dashi\\Core\\Session' => __DIR__ . '/../..' . '/classes/Session.php',
         'Dashi\\Core\\Shortcode' => __DIR__ . '/../..' . '/classes/Shortcode.php',
